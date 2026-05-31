@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #fafafa;
+
+    position: relative;
+    
+    /* Allows vertical scrolling cleanly without sideways shifting */
+    overflow-x: hidden;
+    overflow-y: auto; 
+    
+    /* Gives your card clean breathing space at the top and bottom when scrolling */
+    padding: 40px 0; 
+}
+
+body::before {
+    content: "";
+    position: fixed; 
+
+    width: 400px;
+    height: 400px;
+
+    background: #ffd6e8;
+    border-radius: 50%;
+
+    top: -150px;
+    left: -100px;
+
+    filter: blur(100px);
+    z-index: -1; 
+}
+
+body::after {
+    content: "";
+    position: fixed; 
+
+    width: 400px;
+    height: 400px;
+
+    background: #c9e4ff;
+    border-radius: 50%;
+
+    bottom: -150px;
+    right: -100px;
+
+    filter: blur(100px);
+    z-index: -1; 
+}
+
+/* Added explicit constraints here to keep the width locked and beautifully centered */
+.container {
+    width: 100%;
+    max-width: 650px; 
+    margin: 0 auto;   
+    padding: 0 20px;  
+}
+
+.quiz-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    animation: fadeIn .8s ease;
+
+    width: 100%;
+    /* Stabilizes laptop dimensions so short or long text won't change its shape */
+    min-width: 550px; 
+}
+
+.quiz-card h1,
+.subtitle,
+.input-group label {
+    color: white;
+}
+
+.quiz-card h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.input-group label {
+    color: #444;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ececec;
+    border-radius: 15px;
+    background: #fafafa;
+    font-size: 16px;
+    transition: .3s;
+}
+
+input[type="text"]:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 10px rgba(199, 184, 255, .3);
+    background: white;
+}
+
+.difficulty-options {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.difficulty-options label {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.difficulty-options label:hover {
+    background: #f3f5ff;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        #a18cd1,
+        #fbc2eb
+    );
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(161, 140, 209, .4);
+    background: #5568e8;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Media Query Breakpoint rules */
+@media(max-width: 600px) {
+    .quiz-card {
+        padding: 25px;
+        /* Drops the desktop min-width rule so it scales down perfectly for mobile devices */
+        min-width: 100% !important; 
+    }
+
+    .quiz-card h1 {
+        font-size: 2rem;
+    }
+
+    .difficulty-options {
+        flex-direction: column;
+    }
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    pointer-events: none;
+    background: white;
+    border-radius: 50%;
+    box-shadow:
+        0 0 8px #ffd6e8,
+        0 0 16px #e0c3fc,
+        0 0 24px #c9e4ff;
+    animation: sparkleAnim .7s linear forwards;
+}
+
+@keyframes sparkleAnim {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0);
+    }
+}

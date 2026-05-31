@@ -1,0 +1,1 @@
+This is QuizGenius AI, a web app that generates custom quizzes using the Groq API

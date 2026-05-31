@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="quiz-card" id="mainQuizCard">
+            <h1>Your Quiz</h1>
+            <div id="quizContainer"></div>
+            <button id="submitBtn">Submit Quiz</button>
+        </div>
+
+        <div class="quiz-card" id="scoreboard-card" style="display: none; text-align: center; font-family: 'Poppins', sans-serif;">
+            <h1 style="margin: 0; font-weight: 700;">🎉 Quiz Completed!</h1>
+            <p style="color: #64748b; margin: 5px 0 20px 0;">Here is how you performed on this topic:</p>
+            
+            <div style="width: 110px; height: 110px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.3rem; font-weight: 700; margin: 20px auto; box-shadow: 0 10px 20px rgba(118, 75, 162, 0.25);">
+                <span id="final-score">0/5</span>
+            </div>
+            
+            <h3 id="score-status-message" style="margin-bottom: 25px; font-weight: 600; font-size: 1.2rem;">Great effort!</h3>
+            
+            <button id="retryBtn" onclick="window.location.href='index.html'" style="width: 100%; padding: 12px; font-size: 1rem; cursor: pointer; border-radius: 8px; border: none; background: #667eea; color: white; font-weight: 600;">
+                Generate Another Quiz 🔄
+            </button>
+        </div>
+    </div>
+    <script src="js/quiz.js"></script>
+</body>
+</html>
